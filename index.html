@@ -4974,6 +4974,11 @@ html body #nav::after,html body #nav.stuck::after{display:none!important}
 body.lg-nav-hover #cur-wrap{opacity:0!important;transition:opacity .2s}
 @media (prefers-reduced-motion:reduce){.lg-hover,html body #nav .gnav-list li a{transition:opacity .2s}}
 </style>
+<style id="prosign-v98-required-fields">
+/* V98 — every field is required; a short message appears under anything missing */
+.bf-msg{margin:8px 0 0;font:600 12px/1.4 'Plus Jakarta Sans',sans-serif;color:#FF8A6A;letter-spacing:.01em}
+.bf-msg::before{content:"! ";font-weight:800}
+</style>
 </head>
 <body>
 <!-- V76 — INTRO: press registration -->
@@ -5770,7 +5775,7 @@ body.lg-nav-hover #cur-wrap{opacity:0!important;transition:opacity .2s}
 <div class="cta-eye rv fs">Your Next Campaign Starts Here</div>
 <h2 class="cta-title rv fs rd1">Ready to Build a <em>Market-Defining</em> Brand?</h2>
 <p class="cta-desc rv fs rd2">Tell us what you're building. We'll tell you how to make all of India notice it.<br/>We respond to every brief within 24 hours.</p>
-<p class="cta-quick rv fs rd2">Only four details are required: company, campaign type, your name and phone. In a hurry? <a href="https://wa.me/919094468357?text=Hi%2C%20I%20found%20you%20on%20your%20website%20and%20wanted%20to%20discuss%20a%20campaign." target="_blank" rel="noopener">Chat on WhatsApp</a> instead.</p>
+<p class="cta-quick rv fs rd2">Every field helps us come back with a sharp, ready-to-run plan, so all of them are needed. In a hurry? <a href="https://wa.me/919094468357?text=Hi%2C%20I%20found%20you%20on%20your%20website%20and%20wanted%20to%20discuss%20a%20campaign." target="_blank" rel="noopener">Chat on WhatsApp</a> instead.</p>
 <!-- Multi-step Brief Form -->
 <div class="brief-wrap rv fs rd3">
 <div class="brief-box">
@@ -5791,8 +5796,8 @@ body.lg-nav-hover #cur-wrap{opacity:0!important;transition:opacity .2s}
 <input aria-required="true" class="bf-inp" id="bf-company" name="company" autocomplete="organization" placeholder="e.g. Prince Jewellery" required="" type="text"/>
 </div>
 <div class="bf-group">
-<label class="bf-lbl" for="bf-industry">Industry</label>
-<select class="bf-inp" id="bf-industry" name="industry">
+<label class="bf-lbl" for="bf-industry">Industry *</label>
+<select aria-required="true" class="bf-inp" id="bf-industry" name="industry" required="">
 <option value="">Select your industry</option>
 <option>Jewellery &amp; Luxury</option>
 <option>Real Estate &amp; Housing</option>
@@ -5810,8 +5815,8 @@ body.lg-nav-hover #cur-wrap{opacity:0!important;transition:opacity .2s}
 </div>
 <div class="bf-grid-2">
 <div class="bf-group">
-<label class="bf-lbl" for="bf-timeline">Campaign Timeline</label>
-<select class="bf-inp" id="bf-timeline">
+<label class="bf-lbl" for="bf-timeline">Campaign Timeline *</label>
+<select aria-required="true" class="bf-inp" id="bf-timeline" required="">
 <option value="">When do you need this?</option>
 <option>Immediately (within 2 weeks)</option>
 <option>Next month</option>
@@ -5820,8 +5825,8 @@ body.lg-nav-hover #cur-wrap{opacity:0!important;transition:opacity .2s}
 </select>
 </div>
 <div class="bf-group">
-<label class="bf-lbl" for="bf-geo">Target Geography</label>
-<select class="bf-inp" id="bf-geo">
+<label class="bf-lbl" for="bf-geo">Target Geography *</label>
+<select aria-required="true" class="bf-inp" id="bf-geo" required="">
 <option value="">Where is your audience?</option>
 <option>Chennai &amp; Tamil Nadu</option>
 <option>South India (TN, AP, KA, KL)</option>
@@ -5855,9 +5860,9 @@ body.lg-nav-hover #cur-wrap{opacity:0!important;transition:opacity .2s}
 </select>
 </div>
 <div class="bf-group">
-<label class="bf-lbl" for="bf-budget">Estimated Budget</label>
-<select class="bf-inp" id="bf-budget">
-<option value="">Select budget range (optional)</option>
+<label class="bf-lbl" for="bf-budget">Estimated Budget *</label>
+<select aria-required="true" class="bf-inp" id="bf-budget" required="">
+<option value="">Select budget range</option>
 <option>Under ₹5 Lakhs</option>
 <option>₹5L – ₹15L</option>
 <option>₹15L – ₹50L</option>
@@ -5868,8 +5873,8 @@ body.lg-nav-hover #cur-wrap{opacity:0!important;transition:opacity .2s}
 </div>
 <div class="bf-grid-1">
 <div class="bf-group">
-<label class="bf-lbl" for="bf-brief">Campaign Brief / Goal</label>
-<textarea class="bf-inp bf-textarea" id="bf-brief" placeholder="Describe your campaign goal, target audience, key challenge, or any specific requirement..."></textarea>
+<label class="bf-lbl" for="bf-brief">Campaign Brief / Goal *</label>
+<textarea aria-required="true" required="" class="bf-inp bf-textarea" id="bf-brief" placeholder="Describe your campaign goal, target audience, key challenge, or any specific requirement..."></textarea>
 </div>
 </div>
 <div class="brief-nav">
@@ -5886,14 +5891,14 @@ body.lg-nav-hover #cur-wrap{opacity:0!important;transition:opacity .2s}
 <input aria-required="true" class="bf-inp" id="bf-name" name="name" autocomplete="name" placeholder="Full name" required="" type="text"/>
 </div>
 <div class="bf-group">
-<label class="bf-lbl" for="bf-desig">Designation</label>
-<input class="bf-inp" id="bf-desig" name="designation" autocomplete="organization-title" placeholder="e.g. Marketing Director" type="text"/>
+<label class="bf-lbl" for="bf-desig">Designation *</label>
+<input aria-required="true" required="" class="bf-inp" id="bf-desig" name="designation" autocomplete="organization-title" placeholder="e.g. Marketing Director" type="text"/>
 </div>
 </div>
 <div class="bf-grid-2">
 <div class="bf-group">
-<label class="bf-lbl" for="bf-email">Email Address</label>
-<input class="bf-inp" id="bf-email" name="email" autocomplete="email" inputmode="email" placeholder="you@company.com" type="email"/>
+<label class="bf-lbl" for="bf-email">Email Address *</label>
+<input aria-required="true" required="" class="bf-inp" id="bf-email" name="email" autocomplete="email" inputmode="email" placeholder="you@company.com" type="email"/>
 </div>
 <div class="bf-group">
 <label class="bf-lbl" for="bf-phone">Phone Number *</label>
@@ -8113,6 +8118,17 @@ document.querySelectorAll('.shiny-text').forEach((el,i)=>el.style.animationDelay
 
   function shake(el){
     if(!el) return;
+    /* V98: a short message under the field says what is missing */
+    var grp = el.closest('.bf-group');
+    if(grp){
+      var msg = grp.querySelector('.bf-msg');
+      if(!msg){ msg = document.createElement('p'); msg.className = 'bf-msg'; msg.id = el.id + '-msg'; msg.setAttribute('role', 'alert'); grp.appendChild(msg); }
+      msg.textContent = el.tagName === 'SELECT' ? 'Please choose one option.' : el.type === 'email' ? 'Please enter a valid email address.' :
+        el.type === 'tel' ? 'Please enter a 10-digit phone number.' : el.tagName === 'TEXTAREA' ? 'Please tell us a little about the campaign (at least 10 characters).' : 'Please fill this in.';
+      el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', msg.id);
+      var clear = function(){ if(msg.parentNode) msg.remove(); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); el.removeEventListener('input', clear); el.removeEventListener('change', clear); };
+      el.addEventListener('input', clear); el.addEventListener('change', clear);
+    }
     el.classList.add('error');
     el.style.animation = 'none';
     el.offsetHeight; // reflow
@@ -8125,10 +8141,17 @@ document.querySelectorAll('.shiny-text').forEach((el,i)=>el.style.animationDelay
       var co = getEl('bf-company');
       var ind = getEl('bf-industry');
       if(!co || co.value.trim() === ''){ co.focus(); shake(co); return; }
+      if(!ind || ind.value === ''){ ind.focus(); shake(ind); return; }
+      var tm = getEl('bf-timeline'), ge = getEl('bf-geo');
+      if(!tm || tm.value === ''){ tm.focus(); shake(tm); return; }
+      if(!ge || ge.value === ''){ ge.focus(); shake(ge); return; }
     }
     if(from === 2){
       var tp = getEl('bf-type');
       if(!tp || tp.value === ''){ tp.focus(); shake(tp); return; }
+      var bu = getEl('bf-budget'), br = getEl('bf-brief');
+      if(!bu || bu.value === ''){ bu.focus(); shake(bu); return; }
+      if(!br || br.value.trim().length < 10){ br.focus(); shake(br); return; }
     }
     if(from < total) setStep(from + 1);
   };
@@ -8143,7 +8166,9 @@ document.querySelectorAll('.shiny-text').forEach((el,i)=>el.style.animationDelay
     var ph  = getEl('bf-phone');
     var btn = getEl('bf-submit');
     if(!nm || nm.value.trim() === ''){ nm.focus(); shake(nm); return; }
-    if(em && em.value.trim() !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){ em.focus(); shake(em); return; }
+    var dg = getEl('bf-desig');
+    if(!dg || dg.value.trim() === ''){ dg.focus(); shake(dg); return; }
+    if(!em || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){ em.focus(); shake(em); return; }
     if(!ph || ph.value.replace(/\D/g,'').replace(/^(91|0)/,'').length < 10){ ph.focus(); shake(ph); return; }
     if(btn){ btn.disabled = true; btn.innerHTML = 'Sending&hellip;'; }
 
@@ -8191,7 +8216,7 @@ document.querySelectorAll('.shiny-text').forEach((el,i)=>el.style.animationDelay
       access_key:  WEB3_KEY,
       subject:     fields['_subject'],
       from_name:   fields['Name'] + (fields['Company'] ? ' · ' + fields['Company'] : ''),
-      replyto:     fields['Email'],
+      replyto:     fields['Email'] || undefined,
       /* All form fields as readable body */
       message: [
         '── CAMPAIGN BRIEF ──',
@@ -10377,6 +10402,7 @@ window.PROSIGN_MEDIA = {
 <style id="prosign-v93-living-dots">
 /* V93 — the hero dot grid is drawn on one canvas so it can come alive: broadcast ripples, a pointer lens, a slow breathing light */
 html .hero .hero-dots::before{display:none!important}
+html .hero .hero-dots{background:none!important}   /* V95: an older phone-only CSS dot layer sat under the canvas at 50% strength */
 .hd-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 </style>
 <script id="prosign-v93-living-dots-js">
@@ -10384,7 +10410,8 @@ html .hero .hero-dots::before{display:none!important}
   var box = document.querySelector('.hero .hero-dots'), hero = document.getElementById('hero');
   if(!box || !hero) return;
   var mm = function(s){ return window.matchMedia && matchMedia(s).matches; };
-  var still = mm('(prefers-reduced-motion: reduce)'), fine = mm('(hover:hover) and (pointer:fine)');
+  var small = mm('(max-width:760px)');
+  var still = small || mm('(prefers-reduced-motion: reduce)'), fine = mm('(hover:hover) and (pointer:fine)');   /* V95: phones keep the dots still */
   var cv = document.createElement('canvas'); cv.className = 'hd-canvas'; cv.setAttribute('aria-hidden', 'true'); box.appendChild(cv);
   var ctx = cv.getContext('2d'), base = document.createElement('canvas'), bctx = base.getContext('2d');
   var W = 0, H = 0, DPR = 1, GAP = 34, dots = [], phases = [], BA = .55, LEVELS = 10;
@@ -10394,15 +10421,16 @@ html .hero .hero-dots::before{display:none!important}
   function build(){
     var r = box.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
     DPR = Math.min(2, window.devicePixelRatio || 1);
-    BA = mm('(max-width:1100px)') ? .32 : .55;
+    small = mm('(max-width:760px)');
+    BA = small ? .15 : (mm('(max-width:1100px)') ? .32 : .55);
     [cv, base].forEach(function(c){ c.width = W * DPR; c.height = H * DPR; });
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0); bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     dots = [];
     for(var y = 0; y <= H + GAP; y += GAP) for(var x = 0; x <= W + GAP; x += GAP) dots.push(x, y);
     phases = []; for(var q = 0; q < dots.length / 2; q++) phases.push(Math.random() * 6.2832);
-    bctx.clearRect(0, 0, W, H); bctx.fillStyle = 'rgba(17,17,17,' + (.16 * BA / .55 * .55).toFixed(3) + ')'; bctx.beginPath();
+    bctx.clearRect(0, 0, W, H); if(!small){ bctx.fillStyle = 'rgba(17,17,17,' + (.16 * BA / .55 * .55).toFixed(3) + ')'; bctx.beginPath();
     for(var yy = GAP / 2; yy <= H + GAP; yy += GAP) for(var xx = GAP / 2; xx <= W + GAP; xx += GAP){ bctx.moveTo(xx + 1.3, yy); bctx.arc(xx, yy, 1.3, 0, 6.2832); }
-    bctx.fill();
+    bctx.fill(); }
     draw(performance.now());
   }
 
@@ -10436,7 +10464,7 @@ html .hero .hero-dots::before{display:none!important}
     for(var i = 0; i < dots.length; i += 2){ var e = level(dots[i], dots[i + 1], now, phases[i >> 1]); buckets[Math.min(LEVELS, Math.round(e * LEVELS))].push(dots[i] + OX, dots[i + 1] + OY); }
     for(var l = 0; l <= LEVELS; l++){
       var list = buckets[l]; if(!list.length) continue;
-      var e2 = l / LEVELS, r = 1.9 * (1 + 1.3 * e2), a = Math.min(.95, .62 * BA / .55 * (1 + 1.8 * e2));
+      var e2 = l / LEVELS, r = (small ? 1.35 : 1.9) * (1 + 1.3 * e2), a = Math.min(.95, .62 * BA / .55 * (1 + 1.8 * e2));
       var g = Math.round(119 + 46 * e2), bl = Math.round(22 + 40 * e2);
       ctx.fillStyle = 'rgba(' + (232 + Math.round(10 * e2)) + ',' + g + ',' + bl + ',' + a.toFixed(3) + ')';
       ctx.beginPath();
@@ -10476,6 +10504,157 @@ html .hero .hero-dots::before{display:none!important}
   var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(build, 150); });
   if('ResizeObserver' in window) new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(build, 150); }).observe(box);
   build(); wake();
+})();
+</script>
+<style id="prosign-v96-mobile-menu-reveal">
+/* V96 — phone/tablet menu: a sheet of liquid glass grows out of the round menu button, a bright glass rim
+   ripples outward with it, then the links rise in; closing pours it back into the button. */
+@media (max-width:1024px){
+  html body #mobile-nav{
+    --mx:calc(100% - 44px);--my:44px;--mr:1500px;
+    visibility:hidden;pointer-events:none;padding:118px 30px 40px;
+    background:linear-gradient(160deg,rgba(250,246,238,.80),rgba(242,234,220,.70))!important;
+    -webkit-backdrop-filter:blur(26px) saturate(175%)!important;backdrop-filter:blur(26px) saturate(175%)!important;
+    clip-path:circle(0px at var(--mx) var(--my));
+    transition:clip-path .62s cubic-bezier(.65,0,.35,1),visibility 0s linear .62s}
+  html body #mobile-nav.open{visibility:visible;pointer-events:auto;clip-path:circle(var(--mr) at var(--mx) var(--my));
+    transition:clip-path .9s cubic-bezier(.16,1,.3,1),visibility 0s}
+  /* soft light pooling where the glass came from, and a faint grain */
+  html body #mobile-nav::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(70% 45% at var(--mx) var(--my),rgba(255,255,255,.75),transparent 70%),
+               radial-gradient(60% 40% at 0% 100%,rgba(232,119,22,.10),transparent 70%)}
+  /* links: numbered, rising in one after another */
+  html body #mobile-nav-links{opacity:1!important;transform:none!important;transition:none!important;counter-reset:mn}
+  html body #mobile-nav .mob-link{position:relative;display:flex;align-items:baseline;gap:14px;counter-increment:mn;
+    opacity:0;transform:translate3d(0,26px,0);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1),color .25s}
+  html body #mobile-nav .mob-link::before{content:counter(mn,decimal-leading-zero);font:600 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.2em;color:#B8925A;transform:translateY(-.9em)}
+  html body #mobile-nav .mob-link::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,rgba(184,146,90,.55),rgba(20,18,16,.06));
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+  html body #mobile-nav .mob-link{border-bottom:0!important}
+  html body #mobile-nav.open .mob-link{opacity:1;transform:none;transition:opacity .6s ease,transform .8s cubic-bezier(.16,1,.3,1),color .25s}
+  html body #mobile-nav.open .mob-link::after{transform:scaleX(1)}
+  html body #mobile-nav .mob-link:active{color:#B8560A}
+  html body #mobile-nav-cta{opacity:0!important;transform:translate3d(0,18px,0) scale(.96)!important;transition:opacity .3s ease,transform .3s ease!important}
+  html body #mobile-nav.open #mobile-nav-cta{opacity:1!important;transform:none!important;transition:opacity .6s ease .5s,transform .8s cubic-bezier(.34,1.56,.64,1) .5s!important}
+  html body #mobile-nav-footer{opacity:0!important;transition:opacity .25s!important}
+  html body #mobile-nav.open #mobile-nav-footer{opacity:1!important;transition:opacity .6s ease .65s!important}
+  /* the bright rim that ripples out from the button */
+  .mn-rim{position:fixed;z-index:1000;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;pointer-events:none;opacity:0;
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 18px rgba(255,255,255,.55),0 0 24px rgba(232,150,70,.25)}
+  .mn-rim.go{animation:mnRim .95s cubic-bezier(.16,1,.3,1) forwards}
+  @keyframes mnRim{0%{opacity:.95;transform:translate3d(var(--rx),var(--ry),0) scale(.5)}70%{opacity:.35}100%{opacity:0;transform:translate3d(var(--rx),var(--ry),0) scale(var(--rs))}}
+  /* the button presses like a drop of glass */
+  html body #nav .hbg{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s}
+  html body #nav .hbg:active{transform:scale(.9)}
+  html body #nav .hbg.open{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55))}
+}
+@media (max-width:1024px) and (prefers-reduced-motion:reduce){
+  html body #mobile-nav,html body #mobile-nav.open{transition:visibility 0s!important}
+  html body #mobile-nav .mob-link,html body #mobile-nav.open .mob-link{transition:none!important}
+  .mn-rim{display:none}
+}
+</style>
+<script id="prosign-v96-mobile-menu-reveal-js">
+(function(){
+  var orig = window.mobileNav, sheet = document.getElementById('mobile-nav'), btn = document.querySelector('#nav .hbg');
+  if(typeof orig !== 'function' || !sheet || !btn) return;
+  var rim = document.createElement('span'); rim.className = 'mn-rim'; rim.setAttribute('aria-hidden', 'true'); document.body.appendChild(rim);
+  var links = [].slice.call(sheet.querySelectorAll('.mob-link'));
+  btn.setAttribute('role', 'button'); btn.setAttribute('aria-label', 'Open menu'); btn.setAttribute('aria-expanded', 'false'); btn.tabIndex = 0;
+  btn.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); window.mobileNav(); } });
+  window.mobileNav = function(){
+    var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var far = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 40;
+    sheet.style.setProperty('--mx', x + 'px'); sheet.style.setProperty('--my', y + 'px'); sheet.style.setProperty('--mr', far + 'px');
+    var opening = !sheet.classList.contains('open');
+    orig();
+    /* links rise in one after another when opening; when closing they leave together, quickly */
+    links.forEach(function(l, i){ l.style.transitionDelay = opening ? (.16 + i * .055) + 's' : '0s'; });
+    btn.setAttribute('aria-expanded', opening ? 'true' : 'false'); btn.setAttribute('aria-label', opening ? 'Close menu' : 'Open menu');
+    if(opening){
+      rim.style.setProperty('--rx', x + 'px'); rim.style.setProperty('--ry', y + 'px'); rim.style.setProperty('--rs', (far * 2 / 96).toFixed(2));
+      rim.classList.remove('go'); void rim.offsetWidth; rim.classList.add('go');
+      var first = links[0]; if(first) setTimeout(function(){ try{ first.focus({ preventScroll:true }); }catch(_){} }, 400);
+    }
+  };
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && sheet.classList.contains('open')){ window.mobileNav(); btn.focus(); } });
+})();
+</script>
+<dialog id="bf-done" class="bfd" aria-labelledby="bfd-title" aria-describedby="bfd-text">
+<div class="bfd-card">
+<svg class="bfd-seal" viewBox="0 0 80 80" aria-hidden="true"><circle class="bfd-ring" cx="40" cy="40" r="34"/><path class="bfd-tick" d="M25 41.5l10 10 20-22"/></svg>
+<p class="bfd-kicker">Brief received</p>
+<h3 class="bfd-title" id="bfd-title">Thank you<span class="bfd-name"></span>.</h3>
+<p class="bfd-text" id="bfd-text">Your campaign brief has reached the Prosign team. We reply to every brief within 24 hours<span class="bfd-via"></span>.</p>
+<ul class="bfd-sum" aria-label="What you sent"></ul>
+<div class="bfd-actions">
+<a class="bfd-wa" href="https://wa.me/919094468357" target="_blank" rel="noopener">Chat on WhatsApp now</a>
+<button type="button" class="bfd-close" value="close">Done</button>
+</div>
+</div>
+</dialog>
+<style id="prosign-v97-brief-confirmation">
+/* V97 — confirmation dialog after a brief is sent */
+.bfd{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100vh - 32px);padding:0;border:0;background:transparent;max-width:min(520px,calc(100vw - 32px));width:100%;overflow:visible;color:#141210}
+.bfd::backdrop{background:rgba(14,11,9,.42);-webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%)}
+.bfd[open]::backdrop{animation:bfdFade .4s ease}
+.bfd-card{position:relative;padding:44px 40px 34px;border-radius:28px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,252,246,.96),rgba(246,240,229,.94));
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(201,169,110,.35),0 40px 90px -30px rgba(20,12,4,.55),0 10px 30px -14px rgba(20,12,4,.3)}
+.bfd[open] .bfd-card{animation:bfdIn .7s cubic-bezier(.16,1,.3,1)}
+.bfd-seal{width:76px;height:76px;margin:0 auto 18px;display:block}
+.bfd-ring{fill:rgba(232,119,22,.08);stroke:#C9A96E;stroke-width:1.6;stroke-dasharray:214;stroke-dashoffset:214}
+.bfd-tick{fill:none;stroke:#E87716;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44}
+.bfd[open] .bfd-ring{animation:bfdDraw .9s cubic-bezier(.65,0,.35,1) .15s forwards}
+.bfd[open] .bfd-tick{animation:bfdDraw .5s cubic-bezier(.65,0,.35,1) .85s forwards}
+.bfd-kicker{margin:0 0 8px;font:700 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#B8560A}
+.bfd-title{margin:0 0 12px;font:italic 600 clamp(28px,6vw,36px)/1.1 'Fraunces',Georgia,serif;letter-spacing:-.02em}
+.bfd-text{margin:0 auto 20px;max-width:38ch;font:400 15px/1.65 'Plus Jakarta Sans',sans-serif;color:rgba(20,18,16,.68)}
+.bfd-sum{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.bfd-sum li{padding:7px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(201,169,110,.4);font:600 12px/1.2 'Plus Jakarta Sans',sans-serif;color:rgba(20,18,16,.75)}
+.bfd-sum li b{font-weight:700;color:#B8560A;margin-right:6px;letter-spacing:.06em;text-transform:uppercase;font-size:10px}
+.bfd-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.bfd-wa,.bfd-close{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;cursor:pointer;text-decoration:none;
+  font:700 13px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.bfd-wa{color:#fff;background:linear-gradient(180deg,#2FD46A,#1FB457);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px -10px rgba(31,180,87,.7)}
+.bfd-close{border:0;color:#141210;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,18,16,.15)}
+.bfd-wa:hover,.bfd-close:hover{transform:translateY(-2px)}
+.bfd-wa:focus-visible,.bfd-close:focus-visible{outline:2px solid #E87716;outline-offset:3px}
+@keyframes bfdIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bfdFade{from{opacity:0}to{opacity:1}}
+@keyframes bfdDraw{to{stroke-dashoffset:0}}
+@media (max-width:480px){.bfd-card{padding:36px 22px 26px;border-radius:24px}.bfd-actions{flex-direction:column}.bfd-wa,.bfd-close{width:100%}}
+@media (prefers-reduced-motion:reduce){.bfd[open] .bfd-card,.bfd[open]::backdrop{animation:none}.bfd-ring,.bfd-tick{stroke-dashoffset:0!important;animation:none!important}}
+</style>
+<script id="prosign-v97-brief-confirmation-js">
+/* V97 — when the brief is accepted by the mail service (the form's success state turns on), open a confirmation dialog
+   that thanks the client by name and recaps what they sent. Nothing here sends anything. */
+(function(){
+  var dlg = document.getElementById('bf-done'), done = document.getElementById('bp-success');
+  if(!dlg || !done) return;
+  var v = function(id){ var el = document.getElementById(id); return el && el.value ? el.value.trim() : ''; };
+  function open(){
+    var name = v('bf-name').split(/\s+/)[0], email = v('bf-email'), phone = v('bf-phone').replace(/ /g, ' '), company = v('bf-company');
+    dlg.querySelector('.bfd-name').textContent = name ? ', ' + name : '';
+    dlg.querySelector('.bfd-via').textContent = phone && email ? ' — on ' + phone + ' or ' + email : phone ? ' — on ' + phone : email ? ' — at ' + email : '';
+    var sum = dlg.querySelector('.bfd-sum'); sum.innerHTML = '';
+    [['Company', company], ['Campaign', v('bf-type')], ['Timeline', v('bf-timeline')], ['Budget', v('bf-budget')]].forEach(function(row){
+      if(!row[1]) return;
+      var li = document.createElement('li'), b = document.createElement('b'); b.textContent = row[0]; li.appendChild(b); li.appendChild(document.createTextNode(row[1])); sum.appendChild(li);
+    });
+    dlg.querySelector('.bfd-wa').href = 'https://wa.me/919094468357?text=' + encodeURIComponent('Hi Prosign, I just sent a campaign brief' + (company ? ' for ' + company : '') + ' on your website.');
+    if(typeof dlg.showModal === 'function'){ if(!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+    setTimeout(function(){ var c = dlg.querySelector('.bfd-close'); if(c) c.focus(); }, 60);
+  }
+  function close(){ if(typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); }
+  dlg.querySelector('.bfd-close').addEventListener('click', close);
+  dlg.addEventListener('click', function(e){ if(e.target === dlg) close(); });   /* click outside the card */
+  var shown = false;
+  new MutationObserver(function(){
+    var on = done.classList.contains('active');
+    if(on && !shown){ shown = true; open(); }
+    if(!on) shown = false;
+  }).observe(done, { attributes:true, attributeFilter:['class'] });
 })();
 </script>
 </body>
