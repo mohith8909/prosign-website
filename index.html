@@ -4132,10 +4132,9 @@ html.ps-intro-on #hero,html.ps-intro-on #hero *{animation-play-state:paused!impo
 }
 </style>
 <script id="prosign-v76-intro-gate">
-/* decide before first paint: show the intro once per visit, never on deep links */
+/* decide before first paint: show the intro on every load and reload, never on deep links */
 (function(){
   var show = !location.hash;
-  try{ if(sessionStorage.getItem('prosign-intro-seen') === '1') show = false; }catch(e){}
   if(show){
     document.documentElement.classList.add('ps-intro-on');
     var done; window.__psIntroDone = new Promise(function(r){ done = r; });
@@ -4981,105 +4980,137 @@ body.lg-nav-hover #cur-wrap{opacity:0!important;transition:opacity .2s}
 </style>
 </head>
 <body>
-<!-- V76 — INTRO: press registration -->
-<div id="ps-intro" role="dialog" aria-label="Prosign Communications intro" aria-modal="true">
-<span class="psi-grain" aria-hidden="true"></span>
-<div class="psi-stage" aria-hidden="true">
-<span class="psi-crop tl"></span><span class="psi-crop tr"></span><span class="psi-crop bl"></span><span class="psi-crop br"></span>
-<span class="psi-target l"><svg class="psi-tc" viewBox="0 0 40 40" style="color:#00AEEF"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 2v36M2 20h36" stroke="currentColor" stroke-width="1.2"/></svg><svg class="psi-tm" viewBox="0 0 40 40" style="color:#EC008C"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 2v36M2 20h36" stroke="currentColor" stroke-width="1.2"/></svg><svg class="psi-ty" viewBox="0 0 40 40" style="color:#E6C800"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 2v36M2 20h36" stroke="currentColor" stroke-width="1.2"/></svg></span>
-<span class="psi-target r"><svg class="psi-tc" viewBox="0 0 40 40" style="color:#00AEEF"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 2v36M2 20h36" stroke="currentColor" stroke-width="1.2"/></svg><svg class="psi-tm" viewBox="0 0 40 40" style="color:#EC008C"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 2v36M2 20h36" stroke="currentColor" stroke-width="1.2"/></svg><svg class="psi-ty" viewBox="0 0 40 40" style="color:#E6C800"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 2v36M2 20h36" stroke="currentColor" stroke-width="1.2"/></svg></span>
-<span class="psi-plate psi-y"></span><span class="psi-plate psi-m"></span><span class="psi-plate psi-c"></span>
-<span class="psi-ink"></span>
+<!-- V99 — INTRO: liquid-glass lens that becomes the menu logo -->
+<div id="gi-intro" role="dialog" aria-label="Prosign Communications intro" aria-modal="true">
+<span class="gi-frost" aria-hidden="true"></span>
+<div class="gi-lens" aria-hidden="true"><span class="gi-pearl"></span><span class="gi-shine"></span><img class="gi-logo" src="assets/prosign-logo.webp" alt="" decoding="async"/></div>
+<button type="button" class="gi-skip">Skip intro</button>
 </div>
-<div class="psi-tag" aria-hidden="true">We Make Dreams <em>Move.</em></div>
-<div class="psi-slug" aria-hidden="true">
-<span class="psi-bar"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFE600"></i><i style="background:#1a1a1a"></i><i style="background:#E87716"></i><i style="background:#F2A35E"></i><i style="background:#F8CFA8"></i></span>
-<span class="psi-meta">Prosign Communications · Chennai · Est. 2008</span>
-</div>
-<button type="button" class="psi-skip">Skip intro</button>
-<span class="psi-edge" aria-hidden="true"></span>
-</div>
-<script id="prosign-v76-intro-js">
+<style id="prosign-v99-glass-intro">
+#gi-intro{display:none}
+html.ps-intro-on #gi-intro{display:block}
+html.gi-hold #nav .nav-logo{opacity:0!important}
+html.gi-hold-rest #nav .gnav-list,html.gi-hold-rest #nav .gnav-cta,html.gi-hold-rest #nav .hbg{opacity:0}
+#gi-intro{position:fixed;inset:0;z-index:2147483600;cursor:pointer}
+.gi-frost{position:absolute;inset:0;
+  background:radial-gradient(60% 55% at 50% 48%,rgba(255,236,206,.55),transparent 70%),linear-gradient(180deg,rgba(248,244,236,.72),rgba(243,236,224,.66));
+  -webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%)}
+.gi-frost::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .22 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gi-lens{position:fixed;left:0;top:0;width:0;height:0;border-radius:999px;display:grid;place-items:center;overflow:hidden;isolation:isolate;opacity:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.6));
+  -webkit-backdrop-filter:blur(6px) saturate(170%) brightness(1.05);backdrop-filter:blur(6px) saturate(170%) brightness(1.05);
+  box-shadow:inset 0 2px 0 #fff,inset 0 -14px 28px -8px rgba(184,120,50,.22),inset 0 0 0 1px rgba(255,255,255,.7),inset 0 18px 30px -18px rgba(255,255,255,.95),
+    0 34px 70px -24px rgba(40,25,10,.38),0 0 0 1px rgba(201,169,110,.22)}
+.gi-pearl{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(120% 110% at 30% 14%,rgba(255,255,255,.75),rgba(255,255,255,.15) 46%,transparent 70%),radial-gradient(70% 60% at 72% 96%,rgba(232,119,22,.22),transparent 70%)}
+.gi-shine{position:absolute;inset:-30%;z-index:0;pointer-events:none;opacity:.55;
+  background:conic-gradient(from 0deg,transparent 0 62%,rgba(255,255,255,.9) 70%,transparent 78% 100%);animation:giSpin 2.6s linear infinite}
+@keyframes giSpin{to{transform:rotate(360deg)}}
+.gi-logo{position:relative;z-index:1;display:block;height:28%;width:auto;max-width:none;filter:drop-shadow(0 2px 6px rgba(184,120,50,.18))}
+.gi-skip{position:fixed;left:50%;bottom:max(28px,4vh);transform:translateX(-50%);z-index:2;height:40px;padding:0 20px;border:0;border-radius:999px;cursor:pointer;
+  font:600 12px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,18,16,.62);
+  background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.5),0 8px 20px -10px rgba(40,25,10,.3);opacity:0;animation:giSkip .5s ease .9s forwards}
+@keyframes giSkip{to{opacity:1}}
+.gi-skip:focus-visible{outline:2px solid #E87716;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.gi-shine{animation:none}}
+</style>
+<script id="prosign-v99-glass-intro-js">
+/* A drop of liquid glass forms over the frosted page with the logo inside, breathes once, stretches into
+   the menu's logo capsule and glides into place as the glass clears. Once per visit. */
 (function(){
-  var root = document.documentElement, el = document.getElementById('ps-intro');
+  var root = document.documentElement, el = document.getElementById('gi-intro');
   if(!el || !root.classList.contains('ps-intro-on')){ if(el) el.remove(); return; }
-  try{ sessionStorage.setItem('prosign-intro-seen', '1'); }catch(e){}
-  el.classList.add('psi-live');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var canAnim = typeof el.animate === 'function';
-  var q = function(s){ return el.querySelector(s); }, qa = function(s){ return [].slice.call(el.querySelectorAll(s)); };
-  var EASE = 'cubic-bezier(0.16, 1, 0.3, 1)', anims = [], ended = false, liftT = 0;
-  function A(node, frames, opts){ if(!node || !canAnim) return; opts.fill = opts.fill || 'both'; anims.push(node.animate(frames, opts)); }
-
-  function finish(){
-    if(ended) return; ended = true; clearTimeout(liftT);
-    window.__psIntroResolve && window.__psIntroResolve();
-    root.classList.remove('ps-intro-on');                      /* hero animations resume as the sheet lifts */
-    if(reduce || !canAnim){
-      el.style.transition = 'opacity .4s ease'; el.style.opacity = '0';
-      setTimeout(function(){ el.remove(); }, 450); return;
-    }
-    var edge = q('.psi-edge');
-    if(edge) edge.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
-    setTimeout(function(){
-      el.classList.add('lift');
-      setTimeout(function(){ el.remove(); }, 900);
-    }, 180);
+  root.classList.add('gi-hold', 'gi-hold-rest');
+  el.style.display = 'block';
+  var G = window.gsap, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lens = el.querySelector('.gi-lens'), img = el.querySelector('.gi-logo'), frost = el.querySelector('.gi-frost'), skipBtn = el.querySelector('.gi-skip');
+  var ended = false, resolved = false, tl = null;
+  function resolve(){ if(resolved) return; resolved = true; root.classList.remove('ps-intro-on'); window.__psIntroResolve && window.__psIntroResolve(); }
+  var navEl = null, navLogo = null;
+  function navRefs(){ navEl = document.getElementById('nav'); navLogo = navEl && navEl.querySelector('.nav-logo'); }
+  function land(){ root.classList.remove('gi-hold'); }
+  function release(){
+    navRefs();
+    if(navLogo){ navLogo.style.transform = ''; navLogo.style.transformOrigin = ''; }
+    if(navEl) navEl.style.zIndex = '';
+    root.classList.remove('gi-hold', 'gi-hold-rest');
   }
-  function skip(){ anims.forEach(function(a){ try{ a.finish(); }catch(e){} }); finish(); }
-
-  el.addEventListener('click', skip);
+  /* after the logo is home, the menu and the button capsules arrive beside it */
+  function arriveRest(){
+    navRefs();
+    var rest = navEl ? [].slice.call(navEl.querySelectorAll('.gnav-list,.gnav-cta,.hbg')).filter(function(n){ return n.offsetWidth; }) : [];
+    root.classList.remove('gi-hold-rest');
+    if(G && !reduce && rest.length) G.fromTo(rest, { opacity:0, y:-10, scale:.96 }, { opacity:1, y:0, scale:1, duration:.7, ease:'expo.out', stagger:.08, clearProps:'opacity,transform' });
+  }
+  function finish(fast){
+    if(ended) return; ended = true; if(tl) tl.kill(); resolve();
+    release();
+    el.style.transition = 'opacity ' + (fast ? .35 : .5) + 's ease'; el.style.pointerEvents = 'none'; el.style.opacity = '0';
+    setTimeout(function(){ el.remove(); }, 600);
+  }
+  el.addEventListener('click', function(){ finish(true); });
   document.addEventListener('keydown', function onKey(e){
     if(ended){ document.removeEventListener('keydown', onKey); return; }
-    if(e.key === 'Escape' || e.key === 'Enter' || e.key === ' '){ e.preventDefault(); skip(); }
+    if(e.key === 'Escape' || e.key === 'Enter' || e.key === ' '){ e.preventDefault(); finish(true); }
   });
-  var sk = q('.psi-skip'); if(sk){ setTimeout(function(){ try{ sk.focus({ preventScroll: true }); }catch(e){} }, 50); }
+  setTimeout(function(){ try{ skipBtn.focus({ preventScroll:true }); }catch(_){} }, 60);
+  setTimeout(function(){ finish(true); }, 7000);   /* failsafe */
 
-  if(reduce || !canAnim){
-    if(canAnim){
-      A(q('.psi-ink'), [{ opacity: 0, transform: 'none' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
-      A(q('.psi-slug'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
-      A(sk, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
-    } else { q('.psi-ink').style.opacity = 1; q('.psi-ink').style.transform = 'none'; }
-    liftT = setTimeout(finish, 900); return;
+  /* geometry: a round lens in the centre, then the exact rectangle of the menu's logo capsule */
+  var vw = innerWidth, vh = innerHeight, D = Math.round(Math.min(vw * .46, vh * .34, 250));
+  function set(x, y, w, h, ih){ lens.style.left = x + 'px'; lens.style.top = y + 'px'; lens.style.width = w + 'px'; lens.style.height = h + 'px'; img.style.height = ih + 'px'; }
+  set((vw - D) / 2, (vh - D) / 2, D, D, D * .28);
+  function target(){
+    var cap = document.querySelector('#nav .nav-logo'), logo = document.getElementById('nav-logo-img');
+    if(!cap || !logo) return null;
+    var r = cap.getBoundingClientRect(), li = logo.getBoundingClientRect();
+    return { x:r.left, y:r.top, w:r.width, h:r.height, ih:li.height };
   }
 
-  /* 1 — proof furniture */
-  A(sk, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 300 });
-  qa('.psi-crop').forEach(function(c, i){
-    A(c, [{ opacity: 0, transform: 'scale(1.6)' }, { opacity: .7, transform: 'none' }], { duration: 500, delay: 60 + i * 50, easing: EASE });
-  });
-  A(q('.psi-slug'), [{ opacity: 0, transform: 'translate(-50%, 10px)' }, { opacity: 1, transform: 'translate(-50%, 0)' }], { duration: 500, delay: 200, easing: EASE });
-  qa('.psi-bar i').forEach(function(b, i){
-    A(b, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 380, delay: 260 + i * 45, easing: EASE });
-  });
-
-  /* 2 — plates slide into register (with a tiny overshoot, then lock) */
-  var OFF = { y: [-3.5, 13], m: [9, 7], c: [-9, -9] }, ROT = { y: -.6, m: 1.4, c: -1.8 };
-  ['y', 'm', 'c'].forEach(function(k, i){
-    var p = q('.psi-' + k), o = OFF[k], r = ROT[k];
-    A(p, [
-      { opacity: 0,   transform: 'translate(' + o[0] + '%,' + o[1] + '%) rotate(' + r + 'deg)', offset: 0 },
-      { opacity: .92, transform: 'translate(' + o[0] * .8 + '%,' + o[1] * .8 + '%) rotate(' + r * .8 + 'deg)', offset: .18 },
-      { opacity: .92, transform: 'translate(' + (-o[0] * .05) + '%,' + (-o[1] * .05) + '%) rotate(0deg)', offset: .82 },
-      { opacity: .92, transform: 'translate(0,0) rotate(0deg)', offset: 1 }
-    ], { duration: 1000, delay: 180 + i * 70, easing: EASE });
-  });
-  ['psi-tc', 'psi-tm', 'psi-ty'].forEach(function(k, i){
-    var o = [[-14, -10], [12, 6], [-4, 13]][i];
-    qa('.psi-target .' + k).forEach(function(t){
-      A(t, [{ opacity: 0, transform: 'translate(' + o[0] + 'px,' + o[1] + 'px)' }, { opacity: .9, transform: 'translate(' + o[0] * .7 + 'px,' + o[1] * .7 + 'px)', offset: .2 }, { opacity: .9, transform: 'none' }],
-        { duration: 1000, delay: 180 + i * 70, easing: EASE });
-    });
-  });
-
-  /* 3 — the orange impression lands, plates step back */
-  A(q('.psi-ink'), [{ opacity: 0, transform: 'scale(1.035)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 420, delay: 1280, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.2)' });
-  qa('.psi-plate').forEach(function(p){ A(p, [{ opacity: .92 }, { opacity: 0 }], { duration: 380, delay: 1380, easing: 'ease-out', fill: 'forwards' }); });
-  A(q('.psi-tag'), [{ opacity: 0, transform: 'translate(-50%, -30%)' }, { opacity: 1, transform: 'translate(-50%, -56%)' }], { duration: 520, delay: 1520, easing: EASE });
-
-  /* 4 — pull the sheet */
-  liftT = setTimeout(finish, 2450);
+  if(reduce || !G){
+    lens.style.opacity = 1;
+    setTimeout(function(){ finish(false); }, reduce ? 700 : 1200);
+    return;
+  }
+  function go(){
+    var T = target(); if(!T){ finish(false); return; }
+    navRefs();
+    var k = 1.45, pw = T.w * k, ph = T.h * k;
+    var cx = vw / 2, cy = vh / 2;
+    var st = { x:(vw - D) / 2, y:(vh - D) / 2, w:D, h:D, ih:D * .28 };
+    var draw = function(){ set(st.x, st.y, st.w, st.h, st.ih); };
+    tl = G.timeline({ onComplete:function(){ finish(false); } });
+    tl.fromTo(lens, { opacity:0, scale:.25 }, { opacity:1, scale:1, duration:.85, ease:'back.out(1.5)' }, .15)
+      .fromTo(img, { opacity:0, scale:.86, y:6 }, { opacity:1, scale:1, y:0, duration:.7, ease:'expo.out' }, .45)
+      /* one breath */
+      .to(lens, { scale:1.05, duration:.32, ease:'sine.inOut', yoyo:true, repeat:1 }, 1.0)
+      /* the drop stretches into the exact shape of the menu's logo pill (just larger) and sheds its pearl sheen */
+      .to(st, { x:cx - pw / 2, y:cy - ph / 2, w:pw, h:ph, ih:T.ih * k, duration:.6, ease:'expo.inOut', onUpdate:draw }, 1.62)
+      .to(lens.querySelectorAll('.gi-pearl,.gi-shine'), { opacity:0, duration:.5, ease:'power2.inOut' }, 1.75)
+      /* hand-over: the real menu logo pill takes the lens's place, same size and spot */
+      .call(function(){
+        if(!navLogo) return;
+        var r = target();
+        navEl.style.zIndex = '2147483601';
+        navLogo.style.transformOrigin = '50% 50%';
+        G.set(navLogo, { x:cx - (r.x + r.w / 2), y:cy - (r.y + r.h / 2), scale:k });
+        root.classList.remove('gi-hold');
+        lens.style.visibility = 'hidden';
+      }, null, 2.24)
+      /* the menu pill glides home while the glass clears */
+      .to(navLogo || {}, { x:0, y:0, scale:1, duration:.95, ease:'expo.inOut' }, 2.26)
+      .to(frost, { opacity:0, duration:1, ease:'power2.inOut' }, 2.3)
+      .to(skipBtn, { opacity:0, duration:.3 }, 2.1)
+      .call(resolve, null, 2.5)
+      .call(function(){ el.style.pointerEvents = 'none'; }, null, 2.6)
+      .call(function(){ if(navLogo){ G.set(navLogo, { clearProps:'transform' }); } if(navEl) navEl.style.zIndex = ''; arriveRest(); }, null, 3.22)
+      .to({}, { duration:.75 }, 3.22);
+  }
+  if(document.readyState === 'complete') go(); else window.addEventListener('load', go, { once:true });
+  /* if the page is slow to load, don't keep visitors waiting on the frost */
+  setTimeout(function(){ if(!tl && !ended) go(); }, 1800);
 })();
 </script>
 
