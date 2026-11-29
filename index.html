@@ -10537,78 +10537,186 @@ html .hero .hero-dots{background:none!important}   /* V95: an older phone-only C
   build(); wake();
 })();
 </script>
-<style id="prosign-v96-mobile-menu-reveal">
-/* V96 — phone/tablet menu: a sheet of liquid glass grows out of the round menu button, a bright glass rim
-   ripples outward with it, then the links rise in; closing pours it back into the button. */
+<style id="prosign-v102-mobile-menu">
+/* V102 — phone/tablet menu, rebuilt for smoothness.
+   A drop of glass swells out of the round menu button (transform only), the frosted sheet settles in
+   underneath it, then the drop melts away and the links rise in. Nothing animates layout, clip-path or blur,
+   and the page behind is frozen while the menu is open so the frosted glass never has to re-blur. */
 @media (max-width:1024px){
   html body #mobile-nav{
-    --mx:calc(100% - 44px);--my:44px;--mr:1500px;
-    visibility:hidden;pointer-events:none;padding:118px 30px 40px;
-    background:linear-gradient(160deg,rgba(250,246,238,.80),rgba(242,234,220,.70))!important;
-    -webkit-backdrop-filter:blur(26px) saturate(175%)!important;backdrop-filter:blur(26px) saturate(175%)!important;
-    clip-path:circle(0px at var(--mx) var(--my));
-    transition:clip-path .62s cubic-bezier(.65,0,.35,1),visibility 0s linear .62s}
-  html body #mobile-nav.open{visibility:visible;pointer-events:auto;clip-path:circle(var(--mr) at var(--mx) var(--my));
-    transition:clip-path .9s cubic-bezier(.16,1,.3,1),visibility 0s}
-  /* soft light pooling where the glass came from, and a faint grain */
-  html body #mobile-nav::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(70% 45% at var(--mx) var(--my),rgba(255,255,255,.75),transparent 70%),
-               radial-gradient(60% 40% at 0% 100%,rgba(232,119,22,.10),transparent 70%)}
+    background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;clip-path:none!important;
+    transition:none!important;visibility:hidden;pointer-events:none;padding:118px 30px 40px;z-index:998;
+    overscroll-behavior:contain;touch-action:none}
+  html.mn-on body #mobile-nav{visibility:visible;pointer-events:auto}
+
+  /* the frosted sheet: fades in once, then sits still */
+  .mn-frost{position:fixed;inset:0;z-index:996;pointer-events:none;visibility:hidden;opacity:0;
+    background:radial-gradient(70% 45% at var(--mx,90%) var(--my,5%),rgba(255,255,255,.6),transparent 70%),
+               radial-gradient(60% 40% at 0% 100%,rgba(232,119,22,.09),transparent 70%),
+               linear-gradient(160deg,rgba(250,246,238,.86),rgba(242,234,220,.80));
+    -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+    transition:opacity .28s ease,visibility 0s linear .28s}
+  html.mn-frost-on .mn-frost{visibility:visible;opacity:1;transition:opacity .35s ease,visibility 0s}
+
+  /* the drop: a small disc scaled up, so the GPU only moves a texture */
+  .mn-drop{position:fixed;left:0;top:0;width:120px;height:120px;margin:0;z-index:997;border-radius:50%;pointer-events:none;visibility:hidden;
+    background:radial-gradient(circle at 34% 26%,#FFFEFA 0,#F8F2E7 46%,#F0E6D5 100%);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 -8px 16px rgba(201,169,110,.22);
+    transform:translate3d(var(--dx,0),var(--dy,0),0) scale(var(--ds0,.4));
+    transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .2s ease}
+  .mn-drop.on{visibility:visible;will-change:transform,opacity}
+  .mn-drop.full{transform:translate3d(var(--dx,0),var(--dy,0),0) scale(var(--ds1,16));transition:transform .62s cubic-bezier(.6,.04,.22,1),opacity .2s ease}
+  .mn-drop.gone{opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .42s ease,visibility 0s linear .42s}
+
   /* links: numbered, rising in one after another */
   html body #mobile-nav-links{opacity:1!important;transform:none!important;transition:none!important;counter-reset:mn}
-  html body #mobile-nav .mob-link{position:relative;display:flex;align-items:baseline;gap:14px;counter-increment:mn;
-    opacity:0;transform:translate3d(0,26px,0);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1),color .25s}
+  html body #mobile-nav .mob-link{position:relative;display:flex;align-items:baseline;gap:14px;counter-increment:mn;border-bottom:0!important;
+    opacity:0;transform:translate3d(0,22px,0);transition:opacity .18s ease,transform .18s ease,color .25s}
   html body #mobile-nav .mob-link::before{content:counter(mn,decimal-leading-zero);font:600 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.2em;color:#B8925A;transform:translateY(-.9em)}
   html body #mobile-nav .mob-link::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,rgba(184,146,90,.55),rgba(20,18,16,.06));
-    transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.22,1,.36,1)}
-  html body #mobile-nav .mob-link{border-bottom:0!important}
-  html body #mobile-nav.open .mob-link{opacity:1;transform:none;transition:opacity .6s ease,transform .8s cubic-bezier(.16,1,.3,1),color .25s}
-  html body #mobile-nav.open .mob-link::after{transform:scaleX(1)}
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .2s ease}
+  html.mn-links body #mobile-nav .mob-link{opacity:1;transform:none;transition:opacity .55s ease,transform .75s cubic-bezier(.16,1,.3,1),color .25s}
+  html.mn-links body #mobile-nav .mob-link::after{transform:scaleX(1);transition:transform .8s cubic-bezier(.22,1,.36,1)}
   html body #mobile-nav .mob-link:active{color:#B8560A}
-  html body #mobile-nav-cta{opacity:0!important;transform:translate3d(0,18px,0) scale(.96)!important;transition:opacity .3s ease,transform .3s ease!important}
-  html body #mobile-nav.open #mobile-nav-cta{opacity:1!important;transform:none!important;transition:opacity .6s ease .5s,transform .8s cubic-bezier(.34,1.56,.64,1) .5s!important}
-  html body #mobile-nav-footer{opacity:0!important;transition:opacity .25s!important}
-  html body #mobile-nav.open #mobile-nav-footer{opacity:1!important;transition:opacity .6s ease .65s!important}
-  /* the bright rim that ripples out from the button */
-  .mn-rim{position:fixed;z-index:1000;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;pointer-events:none;opacity:0;
-    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 18px rgba(255,255,255,.55),0 0 24px rgba(232,150,70,.25)}
-  .mn-rim.go{animation:mnRim .95s cubic-bezier(.16,1,.3,1) forwards}
-  @keyframes mnRim{0%{opacity:.95;transform:translate3d(var(--rx),var(--ry),0) scale(.5)}70%{opacity:.35}100%{opacity:0;transform:translate3d(var(--rx),var(--ry),0) scale(var(--rs))}}
-  /* the button presses like a drop of glass */
+  html body #mobile-nav-cta{opacity:0!important;transform:translate3d(0,16px,0)!important;transition:opacity .18s ease,transform .18s ease!important}
+  html.mn-links body #mobile-nav-cta{opacity:1!important;transform:none!important;transition:opacity .55s ease .42s,transform .75s cubic-bezier(.16,1,.3,1) .42s!important}
+  html body #mobile-nav-footer{opacity:0!important;transition:opacity .15s!important}
+  html.mn-links body #mobile-nav-footer{opacity:1!important;transition:opacity .6s ease .55s!important}
+
+  /* menu button: lines move by transform only, and it stays readable on the light sheet */
   html body #nav .hbg{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s}
-  html body #nav .hbg:active{transform:scale(.9)}
-  html body #nav .hbg.open{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55))}
+  html body #nav .hbg:active{transform:scale(.92)}
+  html body #nav .hbg span{width:20px!important;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .25s ease,background .3s!important}
+  html body #nav .hbg span:nth-child(3){transform:scaleX(.7)}
+  html body #nav .hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  html body #nav .hbg.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+  html body #nav .hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  html.mn-on body #nav .hbg.lg,html.mn-on body #nav .hbg.lg.lg-d{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55))}
+  html.mn-on body #nav .hbg span{background:#141210!important}
+
+  /* freeze the page behind the glass while the menu is open */
+  html.mn-pause body > *:not(#nav):not(#mobile-nav):not(.mn-drop):not(.mn-frost),
+  html.mn-pause body > *:not(#nav):not(#mobile-nav):not(.mn-drop):not(.mn-frost) *,
+  html.mn-pause > #wa-float,html.mn-pause > #wa-float *{animation-play-state:paused!important}
 }
 @media (max-width:1024px) and (prefers-reduced-motion:reduce){
-  html body #mobile-nav,html body #mobile-nav.open{transition:visibility 0s!important}
-  html body #mobile-nav .mob-link,html body #mobile-nav.open .mob-link{transition:none!important}
-  .mn-rim{display:none}
+  .mn-drop{display:none}
+  html body #mobile-nav .mob-link,html.mn-links body #mobile-nav .mob-link{transform:none;transition:opacity .2s ease!important}
 }
 </style>
-<script id="prosign-v96-mobile-menu-reveal-js">
+<script id="prosign-v102-mobile-menu-js">
 (function(){
-  var orig = window.mobileNav, sheet = document.getElementById('mobile-nav'), btn = document.querySelector('#nav .hbg');
-  if(typeof orig !== 'function' || !sheet || !btn) return;
-  var rim = document.createElement('span'); rim.className = 'mn-rim'; rim.setAttribute('aria-hidden', 'true'); document.body.appendChild(rim);
+  var sheet = document.getElementById('mobile-nav'), btn = document.querySelector('#nav .hbg');
+  if(!sheet || !btn) return;
+  var root = document.documentElement, D = 120;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var drop = document.createElement('span'); drop.className = 'mn-drop'; drop.setAttribute('aria-hidden', 'true');
+  var frost = document.createElement('span'); frost.className = 'mn-frost'; frost.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(frost); document.body.appendChild(drop);
   var links = [].slice.call(sheet.querySelectorAll('.mob-link'));
+  links.forEach(function(l, i){ l.style.transitionDelay = ''; l.dataset.d = (.2 + i * .05) + 's'; });
+
   btn.setAttribute('role', 'button'); btn.setAttribute('aria-label', 'Open menu'); btn.setAttribute('aria-expanded', 'false'); btn.tabIndex = 0;
-  btn.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); window.mobileNav(); } });
-  window.mobileNav = function(){
+  btn.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
+
+  var isOpen = false, timers = [], gsapPaused = false;
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function clear(){ timers.forEach(clearTimeout); timers = []; }
+
+  function geometry(){
     var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    var far = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 40;
-    sheet.style.setProperty('--mx', x + 'px'); sheet.style.setProperty('--my', y + 'px'); sheet.style.setProperty('--mr', far + 'px');
-    var opening = !sheet.classList.contains('open');
-    orig();
-    /* links rise in one after another when opening; when closing they leave together, quickly */
-    links.forEach(function(l, i){ l.style.transitionDelay = opening ? (.16 + i * .055) + 's' : '0s'; });
-    btn.setAttribute('aria-expanded', opening ? 'true' : 'false'); btn.setAttribute('aria-label', opening ? 'Close menu' : 'Open menu');
-    if(opening){
-      rim.style.setProperty('--rx', x + 'px'); rim.style.setProperty('--ry', y + 'px'); rim.style.setProperty('--rs', (far * 2 / 96).toFixed(2));
-      rim.classList.remove('go'); void rim.offsetWidth; rim.classList.add('go');
-      var first = links[0]; if(first) setTimeout(function(){ try{ first.focus({ preventScroll:true }); }catch(_){} }, 400);
+    var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 24;
+    drop.style.setProperty('--dx', (x - D / 2) + 'px'); drop.style.setProperty('--dy', (y - D / 2) + 'px');
+    drop.style.setProperty('--ds0', (r.width / D).toFixed(3)); drop.style.setProperty('--ds1', (far * 2 / D).toFixed(3));
+    frost.style.setProperty('--mx', x + 'px'); frost.style.setProperty('--my', y + 'px');
+  }
+  function lockScroll(on){
+    var L = window._lenis;
+    if(L){ on ? L.stop() : L.start(); }
+    root.style.overflow = on ? 'hidden' : '';
+  }
+  function pausePage(on){
+    root.classList.toggle('mn-pause', on);
+    var G = window.gsap;
+    if(G && G.globalTimeline){
+      if(on && !G.globalTimeline.paused()){ G.globalTimeline.pause(); gsapPaused = true; }
+      else if(!on && gsapPaused){ G.globalTimeline.resume(); gsapPaused = false; }
     }
-  };
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && sheet.classList.contains('open')){ window.mobileNav(); btn.focus(); } });
+  }
+
+  function open(){
+    if(isOpen) return; isOpen = true; clear();
+    geometry();
+    btn.classList.add('open'); sheet.classList.add('open'); root.classList.add('mn-on');
+    btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', 'Close menu');
+    links.forEach(function(l){ l.style.transitionDelay = l.dataset.d; });
+    if(reduce){
+      root.classList.add('mn-frost-on', 'mn-links');
+      later(function(){ pausePage(true); lockScroll(true); }, 400);
+    } else {
+      reset(); drop.classList.add('on');
+      void drop.offsetWidth;                                  /* start from the button */
+      drop.classList.add('full');
+      requestAnimationFrame(function(){ root.classList.add('mn-links'); });
+      later(function(){ root.classList.add('mn-frost-on'); }, 300);
+      later(function(){ drop.classList.add('gone'); pausePage(true); }, 660);
+      later(function(){ reset(); lockScroll(true); }, 1120);
+    }
+    var first = links[0]; if(first) later(function(){ try{ first.focus({ preventScroll:true }); }catch(_){} }, 420);
+  }
+
+  /* to: optional in-page target to land on while the glass covers the screen */
+  function close(to){
+    if(!isOpen) return; isOpen = false; clear();
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Open menu');
+    links.forEach(function(l){ l.style.transitionDelay = '0s'; });
+    root.classList.remove('mn-links');
+    lockScroll(false);
+    if(reduce){
+      root.classList.remove('mn-frost-on'); pausePage(false); jump(to);
+      later(function(){ root.classList.remove('mn-on'); sheet.classList.remove('open'); settle(); }, 300);
+      return;
+    }
+    geometry();
+    drop.classList.add('on', 'full'); drop.classList.remove('gone');   /* the drop covers the screen again */
+    root.classList.remove('mn-frost-on');
+    later(function(){
+      pausePage(false); jump(to);
+      root.classList.remove('mn-on');
+      drop.classList.remove('full');                         /* and pours back into the button */
+    }, 220);
+    later(function(){ drop.classList.add('gone'); }, 640);
+    later(function(){ reset(); sheet.classList.remove('open'); settle(); }, 1000);
+  }
+  /* snap the drop back to the button with no transition, so the next open always starts there */
+  function reset(){ drop.style.transition = 'none'; drop.classList.remove('on', 'full', 'gone'); void drop.offsetWidth; drop.style.transition = ''; }
+  function settle(){ window.dispatchEvent(new Event('scroll')); }   /* lets the nav re-tint itself */
+
+  function jump(to){
+    if(to == null) return;
+    var L = window._lenis, t = to === '#' ? 0 : document.querySelector(to);
+    if(t == null) return;
+    var navH = (document.getElementById('nav') || btn).getBoundingClientRect().height;
+    if(L){ L.scrollTo(t, { offset: t === 0 ? 0 : -navH - 16, immediate:true, force:true }); return; }
+    var y = t === 0 ? 0 : t.getBoundingClientRect().top + window.scrollY - navH - 16;
+    window.scrollTo({ top:y, behavior:'instant' });
+  }
+
+  function toggle(){ isOpen ? close() : open(); }
+  window.mobileNav = toggle;
+
+  /* links: land on the section under cover of the glass instead of scrolling the page behind the menu */
+  sheet.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a || !sheet.contains(a)) return;
+    e.preventDefault(); e.stopPropagation();
+    close(a.getAttribute('href'));
+  }, true);
+  /* the page behind can't be dragged while the menu is open */
+  sheet.addEventListener('touchmove', function(e){ if(isOpen) e.preventDefault(); }, { passive:false });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && isOpen){ close(); btn.focus(); } });
+  window.addEventListener('resize', function(){ if(isOpen) geometry(); if(isOpen && innerWidth > 1024) close(); });
 })();
 </script>
 <dialog id="bf-done" class="bfd" aria-labelledby="bfd-title" aria-describedby="bfd-text">
