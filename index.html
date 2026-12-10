@@ -10594,6 +10594,8 @@ html .hero .hero-dots{background:none!important}   /* V95: an older phone-only C
   html.mn-on body #nav .hbg.lg,html.mn-on body #nav .hbg.lg.lg-d{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55))}
   html.mn-on body #nav .hbg span{background:#141210!important}
 
+  /* the WhatsApp bubble steps aside while the menu is open */
+  html.mn-on #wa-float{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .2s,visibility 0s linear .2s}
   /* freeze the page behind the glass while the menu is open */
   html.mn-pause body > *:not(#nav):not(#mobile-nav):not(.mn-drop):not(.mn-frost),
   html.mn-pause body > *:not(#nav):not(#mobile-nav):not(.mn-drop):not(.mn-frost) *,
